@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vernis — Nail Atelier · Marylebone, London</title>
+<meta name="description" content="Vernis is a Marylebone nail atelier for the slow, precise ritual of a beautiful manicure. One chair, by appointment." />
+<style>
+  /* =========================================================
+     VERNIS — Nail Atelier
+     Palette: plaster & lacquer. Ink is aubergine, not black.
+     Signature: the wet-lacquer sheen on an almond (nail) form.
+     ========================================================= */
+
+  :root{
+    /* colour */
+    --porcelain:#efe9e4;   /* base surface — cool oyster, faint mauve */
+    --porcelain-2:#f5f1ec; /* raised card */
+    --plaster:#e4d4ce;     /* dusty blush band */
+    --plaster-deep:#d8c3bd;
+    --ink:#2e2029;         /* aubergine — the "black" */
+    --ink-soft:#5b4b54;    /* secondary text */
+    --oxblood:#7a3b44;     /* lacquer accent */
+    --oxblood-deep:#602d36;
+    --champagne:#a88a5e;   /* metallic hairline, used sparingly */
+    --rose:#d9b8b2;        /* soft tint */
+    --line:rgba(46,32,41,.14);
+
+    /* type */
+    --serif:"Didot","Bodoni 72","Bodoni MT","Hoefler Text","Playfair Display",Garamond,"Times New Roman",serif;
+    --sans:"Helvetica Neue","Inter","Segoe UI",Helvetica,Arial,sans-serif;
+
+    /* spacing scale (rem) */
+    --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2rem; --s5:3rem;
+    --s6:4rem; --s7:6rem; --s8:8rem;
+    --gutter:clamp(1.35rem,5vw,5rem);
+    --measure:60ch;
+    --maxw:1220px;
+
+    --ease:cubic-bezier(.16,.7,.3,1);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{
+    margin:0;
+    background:var(--porcelain);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:clamp(1rem,.96rem + .2vw,1.075rem);
+    line-height:1.72;
+    font-weight:400;
+    letter-spacing:.005em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* subtle plaster grain over everything — a tactile, matte-paper quality */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+    opacity:.045;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+
+  h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;line-height:1.03;letter-spacing:-.01em}
+  p{margin:0}
+  em{font-style:italic}
+
+  .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+
+  /* --- shared editorial atoms --- */
+  .eyebrow{
+    font-family:var(--sans);font-size:.7rem;font-weight:600;
+    letter-spacing:.28em;text-transform:uppercase;color:var(--oxblood);
+    display:inline-flex;align-items:center;gap:.7em;
+  }
+  .eyebrow::before{content:"";width:1.6rem;height:1px;background:var(--champagne);display:inline-block}
+  .eyebrow.center::after{content:"";width:1.6rem;height:1px;background:var(--champagne);display:inline-block}
+
+  .section-title{font-size:clamp(2rem,1.3rem + 3vw,3.3rem)}
+  .lede{color:var(--ink-soft);max-width:var(--measure);font-size:1.05rem}
+
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--porcelain);padding:.6rem 1rem;z-index:10001}
+  .skip:focus{left:.5rem;top:.5rem}
+
+  :focus-visible{outline:2px solid var(--oxblood);outline-offset:3px;border-radius:2px}
+
+  /* =======================  NAV  ======================= */
+  .nav{
+    position:fixed;inset:0 0 auto 0;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:clamp(1rem,2vw,1.5rem) var(--gutter);
+    transition:background .5s var(--ease),box-shadow .5s var(--ease),padding .4s var(--ease);
+  }
+  .nav.scrolled{
+    background:rgba(239,233,228,.86);
+    backdrop-filter:saturate(1.2) blur(14px);
+    -webkit-backdrop-filter:saturate(1.2) blur(14px);
+    box-shadow:0 1px 0 var(--line);
+    padding-top:.85rem;padding-bottom:.85rem;
+  }
+  .brand{font-family:var(--serif);font-size:1.5rem;letter-spacing:.02em;line-height:1}
+  .brand small{
+    display:block;font-family:var(--sans);font-size:.56rem;font-weight:600;
+    letter-spacing:.34em;text-transform:uppercase;color:var(--ink-soft);margin-top:.28em
+  }
+  .nav-links{display:flex;align-items:center;gap:clamp(1.2rem,2.4vw,2.4rem);list-style:none;margin:0;padding:0}
+  .nav-links a{
+    font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+    position:relative;padding-block:.3rem;color:var(--ink)
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+    background:var(--ink);transform:scaleX(0);transform-origin:right;
+    transition:transform .45s var(--ease)
+  }
+  .nav-links a:hover::after,.nav-links a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+
+  .btn{
+    font-family:var(--sans);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+    display:inline-flex;align-items:center;gap:.6em;
+    padding:.9em 1.7em;border-radius:999px;cursor:pointer;border:1px solid transparent;
+    background:var(--ink);color:var(--porcelain);position:relative;overflow:hidden;
+    transition:transform .4s var(--ease),background .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease);
+    box-shadow:0 1px 2px rgba(46,32,41,.18)
+  }
+  /* the lacquer sheen echoed on the primary action */
+  .btn::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(140deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 34%,rgba(255,255,255,0) 60%);
+  }
+  .btn:hover{background:var(--oxblood);transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(122,59,68,.7)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+  .btn.ghost::before{display:none}
+  .btn.ghost:hover{background:transparent;border-color:var(--ink);transform:translateY(-2px)}
+  .btn.light{background:var(--porcelain);color:var(--ink)}
+  .btn.light:hover{background:#fff;color:var(--ink)}
+
+  .nav-toggle{display:none}
+  .nav-menu{display:none}
+
+  /* =======================  HERO  ======================= */
+  .hero{position:relative;padding-top:clamp(8rem,16vh,11rem);padding-bottom:clamp(3.5rem,7vw,6rem)}
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:clamp(2rem,5vw,5rem);align-items:center
+  }
+  .hero-copy{max-width:19ch}
+  .hero h1{
+    font-size:clamp(3rem,1.6rem + 8vw,7rem);
+    line-height:.94;letter-spacing:-.025em;margin:.5rem 0 0
+  }
+  .hero h1 em{color:var(--oxblood);display:block}
+  .hero .lede{margin-top:1.6rem;max-width:34ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2.2rem;align-items:center}
+  .hero-note{margin-top:2rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .hero-note b{color:var(--ink);font-weight:600}
+
+  /* the almond — a single lacquered nail form, the hero's thesis */
+  .hero-vis{position:relative;display:flex;justify-content:center;align-items:flex-start}
+  .almond{
+    position:relative;width:min(72%,292px);aspect-ratio:1/1.62;
+    border-radius:50% 50% 44% 44%/ 64% 64% 36% 36%;
+    background:
+      radial-gradient(120% 80% at 30% 12%,#eccfc9 0%,#cf9791 34%,#8a4650 72%,#5f2c35 100%);
+    box-shadow:
+      inset 0 -30px 60px -30px rgba(58,20,29,.65),
+      inset 0 10px 30px -10px rgba(255,255,255,.35),
+      0 40px 70px -40px rgba(58,20,29,.55);
+  }
+  .almond::after{ /* wet-shine highlight */
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:
+      linear-gradient(135deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.14) 20%,rgba(255,255,255,0) 40%),
+      radial-gradient(60% 30% at 32% 10%,rgba(255,255,255,.7),rgba(255,255,255,0) 60%);
+    mix-blend-mode:screen;
+  }
+  .almond-tag{
+    position:absolute;left:-1.1rem;bottom:1.6rem;z-index:2;
+    background:var(--porcelain);padding:.5rem .9rem;border:1px solid var(--line);
+    font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
+    box-shadow:0 12px 30px -18px rgba(46,32,41,.5)
+  }
+  .almond-tag b{display:block;font-family:var(--serif);font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:.15em}
+  .dot{position:absolute;border-radius:50%;box-shadow:inset 0 -3px 6px -2px rgba(0,0,0,.35),inset 0 2px 3px -1px rgba(255,255,255,.6)}
+  .dot.d1{width:26px;height:26px;background:radial-gradient(circle at 35% 30%,#f0dcd6,#c99);top:6%;right:8%}
+  .dot.d2{width:16px;height:16px;background:radial-gradient(circle at 35% 30%,#efeae6,#c9bcae);bottom:16%;right:2%}
+  .dot.d3{width:12px;height:12px;background:radial-gradient(circle at 35% 30%,#e7c7c2,#8a4650);top:34%;left:-2%}
+
+  /* =======================  STATEMENT  ======================= */
+  .statement{padding-block:clamp(4rem,9vw,7.5rem);text-align:center}
+  .statement p{
+    font-family:var(--serif);font-size:clamp(1.5rem,1rem + 2.4vw,2.5rem);
+    line-height:1.28;letter-spacing:-.01em;max-width:20ch;margin-inline:auto;color:var(--ink)
+  }
+  .statement em{color:var(--oxblood)}
+
+  /* =======================  MENU  ======================= */
+  .section{padding-block:clamp(4.5rem,10vw,8.5rem)}
+  .section-head{display:flex;flex-direction:column;gap:1rem;max-width:52ch;margin-bottom:clamp(2.5rem,5vw,4rem)}
+
+  .menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,5vw,5.5rem)}
+  .menu-group + .menu-group{margin-top:clamp(2.5rem,4vw,3.5rem)}
+  .menu-group__title{
+    font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--oxblood);margin-bottom:1.6rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)
+  }
+  .menu-item{padding-block:1.15rem;border-bottom:1px solid var(--line)}
+  .menu-item:last-child{border-bottom:0}
+  .menu-item__head{display:flex;align-items:baseline;gap:.6rem}
+  .menu-item__name{font-family:var(--serif);font-size:1.32rem;letter-spacing:0;white-space:nowrap}
+  .menu-item__leader{flex:1;border-bottom:1px dotted rgba(168,138,94,.55);transform:translateY(-.28em)}
+  .menu-item__price{font-size:.95rem;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .menu-item__desc{color:var(--ink-soft);font-size:.95rem;margin-top:.4rem;max-width:42ch}
+  .menu-item__meta{display:inline-block;margin-top:.55rem;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne)}
+  .menu-foot{margin-top:2.6rem;font-size:.82rem;color:var(--ink-soft);max-width:50ch}
+
+  /* =======================  ABOUT  ======================= */
+  .about{background:var(--plaster);position:relative}
+  .about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
+  .arch{
+    position:relative;width:100%;aspect-ratio:3/4;
+    border-radius:50% 50% 8% 8%/38% 38% 6% 6%;
+    background:linear-gradient(165deg,#efe1db 0%,#d3a7a2 46%,#7a3b44 100%);
+    box-shadow:inset 0 -24px 50px -30px rgba(58,20,29,.5),0 40px 70px -46px rgba(58,20,29,.5);
+    overflow:hidden
+  }
+  .arch::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg,rgba(255,255,255,.4),rgba(255,255,255,0) 42%);
+    mix-blend-mode:screen
+  }
+  .arch__label{
+    position:absolute;left:1.2rem;bottom:1.2rem;color:var(--porcelain);z-index:2;
+    font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;opacity:.9
+  }
+  .about-body h2{margin-bottom:1.4rem}
+  .about-body p + p{margin-top:1.1rem}
+  .about-facts{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+  .about-facts li{border-top:1px solid rgba(46,32,41,.18);padding-top:.8rem}
+  .about-facts dt{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);margin-bottom:.35em}
+  .about-facts dd{margin:0;font-family:var(--serif);font-size:1.12rem}
+
+  /* =======================  COLLECTION (shade card)  ======================= */
+  .collection .section-head{margin-inline:auto;text-align:center;align-items:center}
+  .shades{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:clamp(1.4rem,3vw,2.6rem);margin-top:clamp(1rem,3vw,2rem)
+  }
+  .shade{margin:0;text-align:center}
+  .shade__chip{
+    position:relative;width:100%;aspect-ratio:1/1.42;
+    border-radius:46% 46% 40% 40%/58% 58% 30% 30%;
+    background:radial-gradient(120% 80% at 30% 14%,var(--c1),var(--c2) 68%,var(--c3,#000) 100%);
+    box-shadow:inset 0 -14px 26px -16px rgba(0,0,0,.5),inset 0 6px 14px -6px rgba(255,255,255,.35),0 18px 30px -22px rgba(46,32,41,.55);
+    transition:transform .55s var(--ease),box-shadow .55s var(--ease)
+  }
+  .shade__chip::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(140deg,rgba(255,255,255,.6),rgba(255,255,255,.08) 22%,rgba(255,255,255,0) 44%);
+    mix-blend-mode:screen
+  }
+  .shade:hover .shade__chip,.shade:focus-within .shade__chip{transform:translateY(-6px)}
+  .shade__no{display:block;margin-top:1rem;font-size:.62rem;letter-spacing:.24em;color:var(--champagne)}
+  .shade__name{font-family:var(--serif);font-size:1.12rem;margin-top:.15em}
+
+  /* =======================  TESTIMONIALS  ======================= */
+  .voices{background:var(--ink);color:var(--porcelain)}
+  .voices .eyebrow{color:var(--champagne)}
+  .voices .eyebrow::before,.voices .eyebrow.center::after{background:var(--champagne)}
+  .voices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2rem,4vw,3.5rem);margin-top:3rem}
+  .voice blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:1.28rem;line-height:1.5;color:#f2ece7}
+  .voice figcaption{margin-top:1.3rem;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+  .voice{border-top:1px solid rgba(233,224,220,.2);padding-top:1.6rem}
+
+  /* =======================  BOOK  ======================= */
+  .book{background:var(--plaster);text-align:center}
+  .book h2{font-size:clamp(2.4rem,1.4rem + 4vw,4.2rem);margin-bottom:1.2rem}
+  .book .lede{margin-inline:auto;margin-bottom:2.4rem}
+  .book-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(1.6rem,5vw,4rem);margin-top:3.2rem}
+  .book-meta div{min-width:8rem}
+  .book-meta dt{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--oxblood);margin-bottom:.5em}
+  .book-meta dd{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.4}
+
+  /* =======================  FOOTER  ======================= */
+  .foot{background:var(--ink);color:var(--porcelain);padding-block:clamp(3.5rem,7vw,5.5rem)}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:clamp(2rem,4vw,3rem)}
+  .foot .brand{color:var(--porcelain);font-size:1.9rem}
+  .foot .brand small{color:var(--rose)}
+  .foot-tag{margin-top:1.1rem;color:#cdbfc6;max-width:26ch;font-size:.92rem}
+  .foot h4{font-family:var(--sans);font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--champagne);margin:0 0 1.2rem;font-weight:600}
+  .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+  .foot a{color:#e6dcd7;font-size:.92rem}
+  .foot a:hover{color:#fff}
+  .foot li.plain{color:#bcaeb4;font-size:.92rem}
+  .foot-base{
+    max-width:var(--maxw);margin:clamp(3rem,5vw,4rem) auto 0;padding:1.6rem var(--gutter) 0;
+    border-top:1px solid rgba(233,224,220,.16);
+    display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;
+    font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#a99ba2
+  }
+
+  /* =======================  REVEAL  ======================= */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* =======================  RESPONSIVE  ======================= */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:clamp(2.5rem,7vw,4rem)}
+    .hero-copy{max-width:none}
+    .hero-vis{order:-1;justify-content:flex-start}
+    .almond{width:min(56%,240px)}
+    .menu-cols{grid-template-columns:1fr;gap:clamp(2.5rem,6vw,3.5rem)}
+    .about-grid{grid-template-columns:1fr;gap:2.5rem}
+    .arch{max-width:340px}
+    .shades{grid-template-columns:repeat(3,1fr)}
+    .voices-grid{grid-template-columns:1fr;gap:2.4rem}
+    .foot-grid{grid-template-columns:1fr 1fr}
+
+    .nav-links,.nav .btn.desktop-cta{display:none}
+    .nav-toggle{
+      display:inline-flex;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:.5rem
+    }
+    .nav-toggle span{width:26px;height:1.5px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s var(--ease)}
+    .nav-menu{
+      position:fixed;inset:0;z-index:999;background:var(--porcelain);
+      display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.8rem;
+      opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s;
+    }
+    .nav-menu[aria-hidden="true"]{visibility:hidden}
+    .nav-menu.open{display:flex}
+    .nav-menu.open{opacity:1;visibility:visible}
+    .nav-menu a{font-family:var(--serif);font-size:1.8rem;letter-spacing:0}
+    .nav-menu .btn{margin-top:1rem;font-family:var(--sans)}
+    body.menu-open{overflow:hidden}
+    .nav-toggle.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+    .nav-toggle.active span:nth-child(2){opacity:0}
+    .nav-toggle.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  }
+  @media (max-width:540px){
+    .shades{grid-template-columns:repeat(2,1fr)}
+    .about-facts{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .menu-item__name{white-space:normal}
+    .hero-actions .btn{flex:1 1 auto;justify-content:center}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ======================= NAV ======================= -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Vernis, home">Vernis<small>Nail Atelier</small></a>
+  <nav aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">Atelier</a></li>
+      <li><a href="#collection">Colours</a></li>
+      <li><a href="#voices">Words</a></li>
+    </ul>
+  </nav>
+  <a class="btn desktop-cta" href="#book">Book a chair</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="nav-menu" id="navMenu" aria-hidden="true">
+  <a href="#menu" data-close>Menu</a>
+  <a href="#about" data-close>Atelier</a>
+  <a href="#collection" data-close>Colours</a>
+  <a href="#voices" data-close>Words</a>
+  <a class="btn" href="#book" data-close>Book a chair</a>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">Nail Atelier · Marylebone W1</span>
+      <h1 id="hero-title" class="reveal" style="transition-delay:.08s">Hands,<em>considered.</em></h1>
+      <p class="lede reveal" style="transition-delay:.16s">A small London studio for the unhurried ritual of a beautiful manicure. One chair, one appointment at a time, colour matched by hand.</p>
+      <div class="hero-actions reveal" style="transition-delay:.24s">
+        <a class="btn" href="#book">Book a chair</a>
+        <a class="btn ghost" href="#menu">View the menu</a>
+      </div>
+      <p class="hero-note reveal" style="transition-delay:.32s"><b>By appointment</b> only</p>
+    </div>
+
+    <div class="hero-vis reveal" style="transition-delay:.2s" aria-hidden="true">
+      <div class="almond">
+        <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+        <span class="almond-tag">Worn in<b>N°04 Bordeaux</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= STATEMENT ======================= -->
+<section class="statement wrap">
+  <p class="reveal">A manicure is a small, deliberate thing. We give it <em>time</em>, and it repays you for weeks.</p>
+</section>
+
+<!-- ======================= MENU ======================= -->
+<section class="section wrap" id="menu" aria-labelledby="menu-title">
+  <div class="section-head reveal">
+    <span class="eyebrow">The Menu</span>
+    <h2 class="section-title" id="menu-title">Considered treatments, priced plainly.</h2>
+    <p class="lede">Every appointment begins with a short consultation and a cup of tea. Prices include shaping, cuticle care, and a colour of your choosing.</p>
+  </div>
+
+  <div class="menu-cols">
+    <div class="menu-group reveal">
+      <h3 class="menu-group__title">The Hand</h3>
+
+      <div class="menu-item">
+        <div class="menu-item__head">
+          <span class="menu-item__name">The Vernis Manicure</span>
+          <span class="menu-item__leader"></span>
+          <span class="menu-item__price">£48</span>
+        </div>
+        <p class="menu-item__desc">Shaping, cuticle care, a slow buff, and two coats of house lacquer.</p>
+        <span class="menu-item__meta">55 min</span>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item__head">
+          <span class="menu-item__name">Gel Manicure</span>
+          <span class="menu-item__leader"></span>
+          <span class="menu-item__price">£62</span>
+        </div>
+        <p class="menu-item__desc">Long-wear gel colour cured to a clean mirror finish.</p>
+        <span class="menu-item__meta">70 min</span>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item__head">
+          <span class="menu-item__name">Structured Gel</span>
+          <span class="menu-item__leader"></span>
+          <span class="menu-item__price">£72</span>
+        </div>
+        <p class="menu-item__desc">A strengthening builder overlay on the natural nail — our quiet favourite.</p>
+        <span class="menu-item__meta">80 min</span>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item__head">
+          <span class="menu-item__name">Soak-off &amp; Repair</span>
+          <span class="menu-item__leader"></span>
+          <span class="menu-item__price">£18</span>
+        </div>
+        <p class="menu-item__desc">Gentle removal with a conditioning treatment for tired nails.</p>
+        <span class="menu-item__meta">25 min</span>
+      </div>
+    </div>
+
+    <div class="menu-group-col">
+      <div class="menu-group reveal">
+        <h3 class="menu-group__title">The Foot</h3>
+
+        <div class="menu-item">
+          <div class="menu-item__head">
+            <span class="menu-item__name">The Vernis Pedicure</span>
+            <span class="menu-item__leader"></span>
+            <span class="menu-item__price">£58</span>
+          </div>
+          <p class="menu-item__desc">A warm soak, shaping, exfoliation, and lacquer.</p>
+          <span class="menu-item__meta">60 min</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item__head">
+            <span class="menu-item__name">Gel Pedicure</span>
+            <span class="menu-item__leader"></span>
+            <span class="menu-item__price">£68</span>
+          </div>
+          <p class="menu-item__desc">Everything above, finished in long-wear gel.</p>
+          <span class="menu-item__meta">75 min</span>
+        </div>
+      </div>
+
+      <div class="menu-group reveal">
+        <h3 class="menu-group__title">The Finishing</h3>
+
+        <div class="menu-item">
+          <div class="menu-item__head">
+            <span class="menu-item__name">Hand-painted detail</span>
+            <span class="menu-item__leader"></span>
+            <span class="menu-item__price">from £6</span>
+          </div>
+          <p class="menu-item__desc">Fine-line, chrome, or negative-space work, priced per nail.</p>
+          <span class="menu-item__meta">Per nail</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item__head">
+            <span class="menu-item__name">The Bridal Trial</span>
+            <span class="menu-item__leader"></span>
+            <span class="menu-item__price">£95</span>
+          </div>
+          <p class="menu-item__desc">An unhurried consultation and a full trial set before the day.</p>
+          <span class="menu-item__meta">90 min</span>
+        </div>
+      </div>
+
+      <p class="menu-foot reveal">A 24-hour cancellation courtesy applies. Products are 10-free and cruelty-free throughout.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ABOUT ======================= -->
+<section class="about section" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="arch reveal" aria-hidden="true"><span class="arch__label">The chair · W1</span></div>
+    <div class="about-body reveal" style="transition-delay:.1s">
+      <span class="eyebrow">The Atelier</span>
+      <h2 class="section-title" id="about-title">One chair, above a Marylebone mews.</h2>
+      <p>Vernis began in 2021 with a simple idea: that a manicure ought to feel like an appointment, not an assembly line. We keep a single chair and see one guest at a time, so the room stays quiet and the work stays exact.</p>
+      <p>Colour is matched to your hands in daylight, never from a screen. Founder Margaux trained between London and Paris, and brings a painter's patience to a very small canvas.</p>
+      <dl class="about-facts">
+        <div><dt>Guests</dt><dd>One at a time</dd></div>
+        <div><dt>Since</dt><dd>Marylebone, 2021</dd></div>
+        <div><dt>Products</dt><dd>10-free, cruelty-free</dd></div>
+        <div><dt>Booking</dt><dd>By appointment</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= COLLECTION ======================= -->
+<section class="section collection wrap" id="collection" aria-labelledby="collection-title">
+  <div class="section-head reveal">
+    <span class="eyebrow center">The House Shades</span>
+    <h2 class="section-title" id="collection-title">A colour card, mixed in-studio.</h2>
+    <p class="lede" style="text-align:center">Eight lacquers we return to again and again — from the barely-there to the near-black. Every shade is available in polish or gel.</p>
+  </div>
+
+  <div class="shades">
+    <figure class="shade reveal"><div class="shade__chip" style="--c1:#f4ece6;--c2:#e4d2c8;--c3:#cdb5a6"></div><figcaption><span class="shade__no">N°01</span><span class="shade__name">Oyster</span></figcaption></figure>
+    <figure class="shade reveal" style="transition-delay:.05s"><div class="shade__chip" style="--c1:#f3ddd6;--c2:#e2b7b0;--c3:#c98f8b"></div><figcaption><span class="shade__no">N°02</span><span class="shade__name">Ballet</span></figcaption></figure>
+    <figure class="shade reveal" style="transition-delay:.1s"><div class="shade__chip" style="--c1:#e7d8cb;--c2:#c9ac93;--c3:#a08363"></div><figcaption><span class="shade__no">N°03</span><span class="shade__name">Café au Lait</span></figcaption></figure>
+    <figure class="shade reveal" style="transition-delay:.15s"><div class="shade__chip" style="--c1:#d79b9c;--c2:#a4535b;--c3:#712e37"></div><figcaption><span class="shade__no">N°04</span><span class="shade__name">Bordeaux</span></figcaption></figure>
+    <figure class="shade reveal"><div class="shade__chip" style="--c1:#dfe0dc;--c2:#b9bcbb;--c3:#8f9698"></div><figcaption><span class="shade__no">N°05</span><span class="shade__name">Slate</span></figcaption></figure>
+    <figure class="shade reveal" style="transition-delay:.05s"><div class="shade__chip" style="--c1:#f6f2ec;--c2:#e7ded1;--c3:#d3c8b6"></div><figcaption><span class="shade__no">N°06</span><span class="shade__name">Pearl</span></figcaption></figure>
+    <figure class="shade reveal" style="transition-delay:.1s"><div class="shade__chip" style="--c1:#c9a9b4;--c2:#8f5f72;--c3:#5e3a4b"></div><figcaption><span class="shade__no">N°07</span><span class="shade__name">Damson</span></figcaption></figure>
+    <figure class="shade reveal" style="transition-delay:.15s"><div class="shade__chip" style="--c1:#8f7f86;--c2:#4a3742;--c3:#2a1e26"></div><figcaption><span class="shade__no">N°08</span><span class="shade__name">Bête Noire</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ======================= TESTIMONIALS ======================= -->
+<section class="section voices" id="voices" aria-labelledby="voices-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">In their words</span>
+    <h2 class="section-title reveal" id="voices-title" style="max-width:22ch;margin-top:1rem">The detail is the whole point.</h2>
+    <div class="voices-grid">
+      <figure class="voice reveal">
+        <blockquote>I've never had a manicure last three weeks, and I've never had one feel so unhurried. Both, somehow, at once.</blockquote>
+        <figcaption>Amara · Fitzrovia</figcaption>
+      </figure>
+      <figure class="voice reveal" style="transition-delay:.08s">
+        <blockquote>It doesn't feel like a salon. It feels like a private appointment with someone who genuinely cares about the edges.</blockquote>
+        <figcaption>Josephine · Notting Hill</figcaption>
+      </figure>
+      <figure class="voice reveal" style="transition-delay:.16s">
+        <blockquote>The colour matching alone is worth the trip. Bordeaux is now the only red I'll wear.</blockquote>
+        <figcaption>Priya · Islington</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BOOK ======================= -->
+<section class="section book" id="book" aria-labelledby="book-title">
+  <div class="wrap">
+    <span class="eyebrow center reveal">Reservations</span>
+    <h2 id="book-title" class="reveal" style="margin-top:1rem">Book your chair.</h2>
+    <p class="lede reveal">Appointments are held individually, so the studio never feels rushed. Tell us the occasion and we'll suggest the treatment and shade.</p>
+    <div class="reveal">
+      <a class="btn" href="mailto:hello@vernis.studio?subject=Appointment%20enquiry">Request an appointment</a>
+    </div>
+    <dl class="book-meta reveal">
+      <div><dt>Visit</dt><dd>Marylebone<br>London W1</dd></div>
+      <div><dt>Hours</dt><dd>Tuesday – Saturday<br>10 – 6</dd></div>
+      <div><dt>Enquiries</dt><dd>hello@vernis.studio<br>@vernis.atelier</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="foot" aria-label="Footer">
+  <div class="wrap foot-grid">
+    <div>
+      <span class="brand">Vernis<small>Nail Atelier</small></span>
+      <p class="foot-tag">A small Marylebone studio for the slow, precise ritual of a beautiful manicure.</p>
+    </div>
+    <div>
+      <h4>Studio</h4>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">The Atelier</a></li>
+        <li><a href="#collection">House Shades</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li class="plain">Marylebone, London W1</li>
+        <li class="plain">Tue – Sat, 10 – 6</li>
+        <li class="plain">By appointment</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="mailto:hello@vernis.studio">hello@vernis.studio</a></li>
+        <li><a href="#book">@vernis.atelier</a></li>
+        <li><a href="#book">Book a chair</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>© <span id="year">2026</span> Vernis Nail Atelier</span>
+    <span>Made in London</span>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // nav background on scroll
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // mobile menu
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('navMenu');
+  var setMenu = function(open){
+    toggle.classList.toggle('active', open);
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', open);
+    menu.setAttribute('aria-hidden', !open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  toggle.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('[data-close]').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+
+  // scroll reveal
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+    // reveal hero immediately on load
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.hero .reveal').forEach(function(el){ el.classList.add('in'); });
+    });
+    document.querySelectorAll('.hero .reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
